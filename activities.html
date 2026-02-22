@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กิจกรรม - เด็กดองงาน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS หลัก (ยกมาจากหน้าแรกเพื่อให้ธีมเดียวกัน) */
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; scroll-behavior: smooth; }
+        body { margin: 0; background-color: #f9fdf9; color: #333; }
+        
+        /* Navbar */
+        nav {
+            background-color: #2d5a27;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav .logo { color: white; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s; font-weight: 400; }
+        nav ul li a:hover, nav ul li a.active { color: #fff; font-weight: 600; border-bottom: 2px solid #a8e6cf; }
+
+        /* Header Section */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://i.postimg.cc/nV37m9h5/DSCF3735.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        /* Activities Section */
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        .activity-item {
+            display: flex;
+            background: white;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            flex-wrap: wrap; /* รองรับมือถือ */
+        }
+        .activity-item:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .activity-img { flex: 1; min-width: 300px; height: 350px; overflow: hidden; }
+        .activity-img img { width: 100%; height: 100%; object-fit: cover; }
+        .activity-content { flex: 1; padding: 40px; min-width: 300px; }
+        .activity-content h3 { color: #2d5a27; margin-top: 0; font-size: 1.8rem; }
+        .tag { background: #e8f5e9; color: #2d5a27; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+
+        footer { background: #222; color: white; text-align: center; padding: 30px; margin-top: 50px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 10px; }
+            nav ul li { margin: 0 10px; }
+            .activity-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">เด็กดองงาน</a>
+        <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="activities.html" class="active">กิจกรรม</a></li>
+            <li><a href="gallery.html">ภาพกิจกรรม</a></li>
+            <li><a href="contact.html">ผู้พัฒนา</a></li>
+            <li><a href="reason.html">จุดประสงค์</a></l>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>กิจกรรมค่ายอนุรักษ์สิ่งเเวดล้อม</h1>
+        <p>ลงมือทำจริง เพื่อโลกที่ยั่งยืน เเละคะเเนนที่ยืนยง</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="activity-item">
+            <div class="activity-img">
+                <img src="https://i.postimg.cc/Cxqf9vHm/Screenshot_(9).png" >
+            </div>
+            <div class="activity-content">
+                <span class="tag">Salt Lick</span>
+                <h3>สร้างโป่งดินให้สัตว์ป่า</h3>
+                <p>กิจกรรมการลงพื้นที่ในป่า เพื่อสร้างโป่งดินสำหรับสัตว์ป่า เช่น หมู่ป่าหรือช้างป่า เพื่อเป็นที่เติมสารอาหารหรือเป็นยาให้กับสัตว์ป่า</p>
+            </div>
+        </div>
+
+        <div class="activity-item" style="flex-direction: row-reverse;">
+            <div class="activity-img">
+                <img src="https://i.postimg.cc/gjzVWvkv/DSCF3629.jpg" >
+            </div>
+            <div class="activity-content">
+                <span class="tag">Bird sighing</span>
+                <h3>การเรียนรู้การดำรงชีวิตของนกเเละการส่องนก</h3>
+                <p>ออกสำรวจนกตามลักษณะ ถิ่นที่อยู่ ช่วงเวลาการหาอาหาร เพื่อให้เข้าใจการดำรงชีวิตของพวกมันทำให้เรามีความรู้ที่จะสามารถนำไปช่วยอนุรักษ์ได้</p>
+            </div>
+        </div>
+        
+        <div class="activity-item">
+            <div class="activity-img">
+                <img src="https://i.postimg.cc/8z6rxyB9/Screenshot_(11).png" >
+            </div>
+            <div class="activity-content">
+                <span class="tag">Trekking</span>
+                <h3>เดินป่าศึกษาธรรมชาติ</h3>
+                <p>กิจกรรมการลงพื้นที่ในป่า(ค่อนข้างลึก) เพื่อตามหาเเละสำรวจพืชพันธุ์หลากหลายชนิด โดยมีพี่ๆวิทยากรคอยให้ความรู้อย่างทั่วถึงเพื่อนำความรู้ที่ได้รับมาเหล่านี้ นำไปใช้ในการช่วยอนุรักษ์ธรรมชาติต่อไป</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <footer>
+        <p>พัฒนาโดย กลุ่ม เด็กดองงาน | &copy; 2026</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">เว็บไซต์นี้รองรับการแสดงผลทุกหน้าจอ จุ๊บๆ (Responsive Design)</p>
+    </footer>
+
+</body>
+</html>

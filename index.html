@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เด็กดองงาน - ค่ายอนุรักษ์สิ่งแวดล้อม</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { margin: 0; background-color: #f4f9f4; color: #333; }
+        
+        /* Navigation Bar */
+        nav {
+            background-color: #2d5a27;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav .logo { color: white; font-size: 1.5rem; font-weight: bold; }
+        nav ul { list-style: none; display: flex; margin: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; transition: 0.3s; }
+        nav ul li a:hover { color: #a8e6cf; }
+
+        /* Hero Section */
+/* Hero Section */
+.hero {
+    /* ลองเปลี่ยนลิงก์รูปภาพเป็นตัวนี้ ซึ่งเป็นรูปป่าไม้ที่ชัวร์ว่าเปิดได้ครับ */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://i.postimg.cc/nV37m9h5/DSCF3735.jpg');
+    background-size: cover;
+    background-position: center; /* เพิ่มบรรทัดนี้เพื่อให้รูปอยู่ตรงกลางพอดี */
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+        /* Content Section */
+        .container { padding: 40px 20px; max-width: 1200px; margin: auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        .card img { width: 100%; border-radius: 8px; height: 200px; object-fit: cover; }
+
+        /* Footer */
+        footer { background: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* สามารถทำ Hamburger Menu เพิ่มได้ */
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">เด็กดองงาน</div>
+        <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="activities.html">กิจกรรม</a></li>
+            <li><a href="reason.html">จุดประสงค์</a></li>
+            <li><a href="gallery.html">ภาพกิจกรรม</a></li>
+            <li><a href="contact.html">ผู้พัฒนา</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1>ปลูกความรู้ รักษ์โลกกับ เด็กดองงาน</h1>
+        <p>ณ อุทยานเเห่งชาติเอราวัณ</p>
+    </div>
+
+    <div class="container">
+        <h2 style="text-align:center">เราทำอะไรบ้าง</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://i.postimg.cc/Cxqf9vHm/Screenshot_(9).png" alt="Pongdin">
+                <h3>การทำดินโป่ง</h3>
+                <p></p>
+            </div>
+            <div class="card">
+                <img src="https://i.postimg.cc/gjzVWvkv/DSCF3629.jpg" alt="Bird sighing">
+                <h3>การเรียนรู้การดำรงชีวิตของนกเเละการส่องนก</h3>
+                <p></p>
+            </div>
+            <div class="card">
+                <img src="https://i.postimg.cc/8z6rxyB9/Screenshot_(11).png" alt="Trekking">
+                <h3>เดินป่าศึกษาธรรมชาติ</h3>
+                <p></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>พัฒนาโดย กลุ่ม เด็กดองงาน | &copy; 2026</p>
+    </footer>
+
+    <script>
+        // เพิ่มลูกเล่นการโต้ตอบเบื้องต้น
+        document.querySelectorAll('.card').forEach(item => {
+            item.addEventListener('mouseover', () => {
+                item.style.transform = 'scale(1.05)';
+                item.style.transition = '0.3s';
+            });
+            item.addEventListener('mouseout', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

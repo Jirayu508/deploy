@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผู้พัฒนา - เด็กดองงาน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { margin: 0; background-color: #f4f9f4; color: #333; }
+        
+        /* Navigation Bar */
+        nav {
+            background-color: #2d5a27;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav .logo { color: white; font-size: 1.5rem; font-weight: bold; }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; transition: 0.3s; }
+        nav ul li a:hover { color: #a8e6cf; }
+
+        /* Contact Section */
+        .container { padding: 50px 20px; max-width: 1000px; margin: auto; text-align: center; }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .member-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .member-card:hover { transform: translateY(-10px); }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 4px solid #2d5a27;
+            overflow: hidden;
+        }
+        .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Form Section */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            background-color: #2d5a27;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+        button:hover { background-color: #1e3d1a; }
+
+        footer { background: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">เด็กดองงาน</div>
+        <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="activities.html">กิจกรรม</a></li>
+            <li><a href="gallery.html">ภาพกิจกรรม</a></li>
+            <li><a href="contact.html" style="color: #a8e6cf; font-weight: bold;">ผู้พัฒนา</a></li>
+            <li><a href="reason.html">จุดประสงค์</a></li>
+
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>ผู้พัฒนาเว็บไซต์</h1>
+        <p>กลุ่ม "เด็กดองงาน"</p>
+
+        <div class="team-grid">
+            <div class="member-card">
+                <h3>นาย จิรายุ ชัยปรีชา 5/8 เลขที่26</h3>
+                <p>หัวหน้ากลุ่ม </p>
+            </div>
+            <div class="member-card">
+                <h3>นาย ธนวินท์ ปัถวี 5/8 เลขที่1</h3>
+                <p></p>
+            </div>
+            <div class="member-card">
+                <h3>นาย พรพิพัฒน์ ตั้งวิโรจน์กุล 5/8 เลขที่3</h3>
+                <p></p>
+            </div>
+        </div>
+
+    <footer>
+        <p>พัฒนาโดย กลุ่ม เด็กดองงาน | &copy; 2026</p>
+    </footer>
+
+</body>
+</html>

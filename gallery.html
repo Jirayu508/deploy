@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ภาพกิจกรรม - เด็กดองงาน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { margin: 0; background-color: #f4f9f4; color: #333; }
+        
+        /* Navigation Bar */
+        nav {
+            background-color: #2d5a27;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav .logo { color: white; font-size: 1.5rem; font-weight: bold; }
+        nav ul { list-style: none; display: flex; margin: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; transition: 0.3s; }
+        nav ul li a:hover { color: #a8e6cf; }
+
+        .header-title {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://i.postimg.cc/nV37m9h5/DSCF3735.jpg'); 
+            background-size: cover;
+            background-position: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        /* Gallery Grid */
+        .container { padding: 20px; max-width: 1200px; margin: auto; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer; /* เปลี่ยนเมาส์เป็นรูปมือเพื่อให้รู้ว่ากดได้ */
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- ส่วนที่เพิ่มมาใหม่: Modal (หน้าต่างขยายรูป) --- */
+        .modal {
+            display: none; /* ปิดไว้ตอนเริ่มต้น */
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9); /* พื้นหลังดำโปร่งแสง */
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            animation: zoomIn 0.3s ease; /* เพิ่มเอฟเฟกต์ตอนเปิด */
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer { background: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">เด็กดองงาน</div>
+        <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="activities.html">กิจกรรม</a></li>
+            <li><a href="gallery.html" style="color: #a8e6cf; font-weight: bold;">ภาพกิจกรรม</a></li>
+            <li><a href="contact.html">ผู้พัฒนา</a></li>
+            <li><a href="reason.html">จุดประสงค์</a></li>
+
+        </ul>
+    </nav>
+
+    <div class="header-title">
+        <h1>ภาพกิจกรรม</h1>
+        <p>คลิกที่รูปภาพเพื่อดูรูปขนาดใหญ่ขึ้นได้นะครับผมมมม</p>
+    </div>
+
+   <div class="container">
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://i.postimg.cc/Cxqf9vHm/Screenshot_(9).png" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/gjzVWvkv/DSCF3629.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/8z6rxyB9/Screenshot_(11).png" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/nV37m9h5/DSCF3735.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/q74WWFHz/DSCF2872.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/76LdZTLg/DSCF2892.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/HLzFmtTz/DSCF2908.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/FHVhf3h8/DSCF2943.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/0y096D8x/DSCF2944.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/fRfM3mwz/DSCF2945.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/rwjLyTJp/DSCF2958.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/W18PpVnb/DSCF2970.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/cHVpkLsb/DSCF2989.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/ry4X0xj8/DSCF3027.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/4xSBQF47/DSCF3042.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/tgcw74VZ/DSCF3049.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/ZqQ205yv/DSCF3050.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/PqvK3zNV/DSCF3066.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/4xSBQF4M/DSCF3085.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/13jJrYR0/DSCF3096.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/NMhDW9Hx/DSCF3162.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/fyDKRG5R/DSCF3211.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/x8nR1wgb/DSCF3218.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/Y2zRsSq7/DSCF3247.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/XNkLzv74/DSCF3263.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/xj354dTy/DSCF3368.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/Wbp8LPhw/DSCF3372.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/Gh3Kw1HQ/DSCF3376.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/7YP98yfR/DSCF3387.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/DyCg7YXD/DSCF3394.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/zGVkvSwj/DSCF3471.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/0yF0wMZD/DSCF3503.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/rw3Nr0QL/DSCF3532.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/43cbbfSZ/DSCF3544.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/yNRXX1bN/DSCF3564.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/SspLgBBd/DSCF3584.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/ydXmtfBq/DSCF3610.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/Y0r6H1q2/DSCF3620.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/T1trYpp9/DSCF3634.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/cCFQ4rrF/DSCF3638.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/x1JKnjYq/DSCF3653.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/YC5Q9cCk/DSCF3658.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/ZRZ38rNy/DSCF3703.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/bJ8bxQn9/DSCF3721.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/3NfvQVcB/DSCF3728.jpg" onclick="openModal(this.src)"></div>
+            <div class="gallery-item"><img src="https://i.postimg.cc/c1FY3tLt/DSCF3734.jpg" onclick="openModal(this.src)"></div>
+        </div>
+    </div>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="fullImage">
+    </div>
+
+    <footer>
+        <p>พัฒนาโดย กลุ่ม เด็กดองงาน | &copy; 2026</p>
+    </footer>
+
+    <script>
+        // ฟังก์ชันเปิด Modal
+        function openModal(src) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("fullImage");
+            modal.style.display = "flex"; // เปลี่ยนเป็น flex เพื่อจัดกึ่งกลาง
+            modalImg.src = src;
+        }
+
+        // ฟังก์ชันปิด Modal
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
